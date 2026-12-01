@@ -3631,6 +3631,471 @@ html, body {
   color: #94a3b8;
 }
 
+/* ==============================================================================
+   🎼 DÍA 8: SINFONÍA EN AZUL NOCHE (Arte Libre, Pintura & Música — Sin Cajas)
+   ============================================================================== */
+
+.gallery-wall.theme-sinfonia {
+  background: radial-gradient(ellipse 90% 70% at 50% 25%, #12224d 0%, #091229 55%, #040814 100%);
+  transition: background 1s ease;
+}
+
+.gallery-wall.theme-sinfonia .gallery-top-bar {
+  position: relative;
+  z-index: 20;
+}
+
+.gallery-wall.theme-sinfonia .rewind-nav-bar {
+  background: rgba(6, 12, 28, 0.72);
+  border-color: rgba(250, 204, 21, 0.22);
+}
+
+.sinfonia-sky-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+
+.sinfonia-open-stage {
+  position: relative;
+  z-index: 12;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  padding: 0.2rem 0.5rem 0.75rem;
+}
+
+/* Encabezado Caligráfico Libre */
+.sinfonia-sky-header {
+  text-align: center;
+  margin-bottom: 0.75rem;
+  text-shadow: 0 2px 18px rgba(4, 8, 20, 0.95);
+}
+
+.sinfonia-anniversary-script {
+  font-family: 'Alex Brush', cursive;
+  font-size: 2.15rem;
+  line-height: 1;
+  color: #fde68a;
+  text-shadow:
+    0 0 18px rgba(250, 204, 21, 0.45),
+    0 2px 10px rgba(0, 0, 0, 0.8);
+  margin-bottom: 0.1rem;
+}
+
+.sinfonia-main-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 1.55rem;
+  letter-spacing: 0.08em;
+  color: #f8fafc;
+  text-transform: uppercase;
+  text-shadow: 0 2px 16px rgba(56, 189, 248, 0.35);
+}
+
+.sinfonia-whisper-hint {
+  margin-top: 0.35rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: rgba(186, 230, 253, 0.82);
+  letter-spacing: 0.02em;
+}
+
+/* Batuta Musical Flotante (cero caja) */
+.sinfonia-music-control {
+  margin: 0.25rem 0 0.5rem;
+  pointer-events: auto;
+}
+
+.sinfonia-baton-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: transparent;
+  border: none;
+  padding: 0.25rem 0.4rem;
+  cursor: pointer;
+  color: #fef08a;
+  transition: transform 0.25s ease;
+}
+
+.sinfonia-baton-btn:active {
+  transform: scale(0.95);
+}
+
+.baton-orb {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 35%, #fef08a 0%, #eab308 55%, rgba(234, 179, 8, 0.15) 100%);
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.55);
+  color: #091229;
+  font-size: 1.1rem;
+  font-weight: 700;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.sinfonia-baton-btn.playing .baton-orb {
+  animation: batonPulse 1.8s ease-in-out infinite;
+  box-shadow: 0 0 26px rgba(250, 204, 21, 0.85), 0 0 44px rgba(56, 189, 248, 0.4);
+}
+
+@keyframes batonPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+.baton-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.98rem;
+  letter-spacing: 0.03em;
+  color: #fde68a;
+  text-shadow: 0 2px 12px rgba(4, 8, 20, 0.95);
+  border-bottom: 1px solid rgba(253, 230, 138, 0.3);
+  padding-bottom: 1px;
+}
+
+/* Constelación Orgánica de las 4 Pinturas */
+.sinfonia-constellation {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  margin: 0.75rem 0 1rem;
+}
+
+.sinfonia-staff-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+.staff-curve {
+  stroke: url(#staffGoldGrad);
+  stroke: rgba(253, 224, 71, 0.35);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 5;
+  animation: staffDrift 16s linear infinite;
+}
+
+.staff-curve-2 {
+  stroke: rgba(125, 211, 252, 0.25);
+  stroke-width: 1;
+  animation-duration: 22s;
+}
+
+.staff-curve-3 {
+  stroke: rgba(250, 204, 21, 0.22);
+  stroke-width: 0.9;
+  animation-direction: reverse;
+}
+
+@keyframes staffDrift {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -120; }
+}
+
+.sinfonia-orbs-layer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Orbe Orgánico de Pintura al Óleo (Sin caja ni marco cuadrado) */
+.sinfonia-paint-orb {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+  animation: orbFloat 6s ease-in-out infinite;
+}
+
+.sinfonia-paint-orb:nth-child(1) {
+  left: 3%;
+  top: 8px;
+  width: 122px;
+  height: 128px;
+  animation-delay: 0s;
+}
+
+.sinfonia-paint-orb:nth-child(2) {
+  right: 3%;
+  top: 38px;
+  width: 126px;
+  height: 120px;
+  animation-delay: -1.5s;
+}
+
+.sinfonia-paint-orb:nth-child(3) {
+  left: 6%;
+  top: 158px;
+  width: 120px;
+  height: 126px;
+  animation-delay: -3s;
+}
+
+.sinfonia-paint-orb:nth-child(4) {
+  right: 5%;
+  top: 174px;
+  width: 132px;
+  height: 132px;
+  animation-delay: -4.2s;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(1.2deg); }
+}
+
+.sinfonia-paint-orb.active {
+  z-index: 18;
+  transform: scale(1.13) translateY(-4px);
+  animation-play-state: paused;
+}
+
+.paint-orb-fluid {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 56% 44% 48% 52% / 46% 58% 42% 54%;
+  animation: fluidMorph 9s ease-in-out infinite alternate;
+  box-shadow:
+    0 0 28px rgba(56, 189, 248, 0.25),
+    0 10px 30px rgba(2, 6, 23, 0.75);
+  transition: box-shadow 0.45s ease;
+}
+
+.sinfonia-paint-orb:nth-child(2) .paint-orb-fluid {
+  border-radius: 44% 56% 52% 48% / 55% 45% 55% 45%;
+  animation-delay: -2s;
+}
+
+.sinfonia-paint-orb:nth-child(3) .paint-orb-fluid {
+  border-radius: 60% 40% 45% 55% / 50% 52% 48% 50%;
+  animation-delay: -4s;
+}
+
+.sinfonia-paint-orb:nth-child(4) .paint-orb-fluid {
+  border-radius: 48% 52% 58% 42% / 44% 56% 44% 56%;
+  animation-delay: -6s;
+}
+
+@keyframes fluidMorph {
+  0% {
+    border-radius: 56% 44% 48% 52% / 46% 58% 42% 54%;
+  }
+  50% {
+    border-radius: 45% 55% 58% 42% / 56% 44% 52% 48%;
+  }
+  100% {
+    border-radius: 52% 48% 43% 57% / 48% 54% 46% 52%;
+  }
+}
+
+.sinfonia-paint-orb.active .paint-orb-fluid {
+  box-shadow:
+    0 0 32px rgba(250, 204, 21, 0.55),
+    0 0 55px rgba(56, 189, 248, 0.35),
+    0 14px 36px rgba(2, 6, 23, 0.85);
+}
+
+.paint-orb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.06);
+  filter: saturate(1.08) contrast(1.03);
+  transition: transform 0.6s ease, filter 0.4s ease;
+}
+
+.sinfonia-paint-orb.active .paint-orb-img {
+  transform: scale(1.12);
+  filter: saturate(1.15) contrast(1.05);
+}
+
+/* Halo pictórico suave que funde los bordes de la foto con la noche estrellada */
+.paint-orb-vignette {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 22px 6px rgba(6, 12, 32, 0.82);
+  pointer-events: none;
+}
+
+.paint-orb-halo {
+  position: absolute;
+  inset: -7px;
+  border-radius: inherit;
+  border: 1px dashed rgba(253, 224, 71, 0.45);
+  pointer-events: none;
+  opacity: 0.55;
+  transition: opacity 0.35s ease, transform 0.6s ease;
+}
+
+.sinfonia-paint-orb.active .paint-orb-halo {
+  opacity: 1;
+  border-color: rgba(253, 224, 71, 0.9);
+  transform: rotate(18deg) scale(1.03);
+}
+
+/* Nota romana sutil flotando sobre el orbe */
+.paint-orb-roman {
+  position: absolute;
+  bottom: -6px;
+  right: 4px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fde68a;
+  text-shadow: 0 0 10px rgba(4, 8, 20, 1), 0 0 8px rgba(250, 204, 21, 0.7);
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+
+.sinfonia-paint-orb.discovered .paint-orb-roman::after {
+  content: ' ♪';
+  color: #7dd3fc;
+}
+
+/* Área de Poesía Flotante (sin caja, directo sobre el cielo estrellado) */
+.sinfonia-verse-area {
+  width: 100%;
+  max-width: 370px;
+  text-align: center;
+  padding: 0.55rem 0.6rem 0.4rem;
+  background: radial-gradient(ellipse 85% 80% at 50% 50%, rgba(5, 10, 26, 0.68) 0%, transparent 100%);
+  animation: verseFadeIn 0.55s ease;
+}
+
+@keyframes verseFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.verse-meta-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+  margin-bottom: 0.25rem;
+}
+
+.verse-dot {
+  color: #facc15;
+}
+
+.verse-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 1.35rem;
+  color: #fef08a;
+  text-shadow: 0 2px 14px rgba(4, 8, 20, 0.95);
+  margin-bottom: 0.35rem;
+}
+
+.verse-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.04rem;
+  line-height: 1.5;
+  color: rgba(241, 245, 249, 0.95);
+  text-shadow: 0 2px 12px rgba(4, 8, 20, 0.95);
+}
+
+.verse-progress-stars {
+  margin-top: 0.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.prog-star {
+  font-size: 0.85rem;
+  color: rgba(148, 163, 184, 0.35);
+  transition: all 0.35s ease;
+}
+
+.prog-star.active {
+  color: #fde047;
+  text-shadow: 0 0 12px rgba(250, 204, 21, 0.9);
+  transform: scale(1.25);
+}
+
+/* Sello Estelar Flotante para la Carta Secreta (sin caja) */
+.sinfonia-open-seal-wrap {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  pointer-events: auto;
+}
+
+.sinfonia-star-seal {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(253, 224, 71, 0.55);
+  background: radial-gradient(circle at 35% 35%, rgba(250, 204, 21, 0.32), rgba(15, 23, 42, 0.55));
+  box-shadow: 0 0 22px rgba(250, 204, 21, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sinfonia-star-seal:active {
+  transform: scale(0.92);
+}
+
+.star-seal-glyph {
+  font-size: 1.25rem;
+  filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.8));
+}
+
+.star-seal-whisper {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.82rem;
+  color: rgba(253, 230, 138, 0.78);
+  text-shadow: 0 2px 10px rgba(4, 8, 20, 0.95);
+}
+
+
 
 
 

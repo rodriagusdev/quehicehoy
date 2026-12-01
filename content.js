@@ -378,6 +378,58 @@ const HISTORIAL_DIAS = [
     mensajeSecreto: "Che mi amor, sé que pasaron varios días sin que te prepare una sorpresa nueva por acá y te pido perdón por la colgada. Pero te juro que no hubo un solo día, ni una sola hora, en la que no estuvieras en mi cabeza y en mi corazón. Esta paginita puede haber estado en pausa unos días, pero lo que siento por vos no frena nunca: al revés, cada día que pasa te amo más, te elijo más y tengo más ganas de abrazarte bien fuerte. Gracias por ser tan compañera, por tu paciencia y por hacerme tan feliz. Te amo con locura, hoy y siempre ❤️⚡",
     efectosSonoros: true,
     temaColor: "reactivacion-blue"
+  },
+
+  // ----------------------------------------------------------------------------
+  // 🎼 DÍA 8: 2 Años y 11 Meses — "Sinfonía en Azul Noche" (Arte, Pintura & Música)
+  // ----------------------------------------------------------------------------
+  {
+    id: "dia-8",
+    numero: 8,
+    fecha: "2026-12-01",
+    fechaLegible: "1 de Diciembre, 2026",
+    icono: "🎼",
+    badge: "2 AÑOS Y 11 MESES • SINFONÍA EN AZUL NOCHE",
+    titulo: "Sinfonía en Azul Noche",
+    experiencia: "sinfonia-nocturna",
+    subtitulo: "2 años y 11 meses pintando nuestro propio cielo",
+    movimientos: [
+      {
+        numeroRomano: "I",
+        tempo: "Adagio con amor",
+        titulo: "Preludio en tu Mirada",
+        foto: "./assets/images/pareja1.jpg",
+        texto: "Hay pinceladas que no necesitan explicación. Desde que llegaste, le pusiste color al cielo entero y me enseñaste que el hogar no es un lugar, sos vos.",
+        acorde: [293.66, 369.99, 440.00, 587.33] // D Major arpeggio
+      },
+      {
+        numeroRomano: "II",
+        tempo: "Allegretto",
+        titulo: "Vals de Nuestras Risas",
+        foto: "./assets/images/pareja2.jpg",
+        texto: "Cada charla eterna, cada risa que nos sale sin querer y cada abrazo que nos reinicia el alma. Si nuestra historia fuera música, sería mi canción favorita en loop.",
+        acorde: [246.94, 293.66, 369.99, 493.88] // Bm7 arpeggio
+      },
+      {
+        numeroRomano: "III",
+        tempo: "Andante cantabile",
+        titulo: "Bajo el Mismo Azul Noche",
+        foto: "./assets/images/pareja3.jpg",
+        texto: "En tu azul noche favorito, ahí donde brillan todas nuestras noches juntos. No importa qué tan oscuro esté afuera: con vos al lado siempre hay luz.",
+        acorde: [196.00, 246.94, 293.66, 440.00] // Gmaj9 arpeggio
+      },
+      {
+        numeroRomano: "IV",
+        tempo: "Finale maestoso",
+        titulo: "Crescendo: 2 Años y 11 Meses",
+        foto: "./assets/images/2_1_11.jpg",
+        texto: "Treinta y cinco meses eligiéndonos, bancándonos y creciendo juntos. Y lo más lindo de esta obra es que recién estamos por el primer acto. Te amo con locura.",
+        acorde: [220.00, 277.18, 329.63, 440.00, 587.33] // A -> D resolution
+      }
+    ],
+    mensajeSecreto: "Felices 2 años y 11 meses!! Gracias por ser mi compañera. Ya falta nada para los 3 años!! Te amo ❤️🎼🌌",
+    efectosSonoros: true,
+    temaColor: "sinfonia-noche"
   }
 ];
 

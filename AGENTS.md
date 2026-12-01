@@ -76,6 +76,14 @@ Cada día (o en cada actualización), el usuario le presenta una sorpresa nueva,
 - **Carta Secreta del Día 7:** Mensaje accesible mediante el sello de rayo (`⚡`):
   > *"Che mi amor, sé que pasaron varios días sin que te prepare una sorpresa nueva por acá y te pido perdón por la colgada. Pero te juro que no hubo un solo día, ni una sola hora, en la que no estuvieras en mi cabeza y en mi corazón. Esta paginita puede haber estado en pausa unos días, pero lo que siento por vos no frena nunca: al revés, cada día que pasa te amo más, te elijo más y tengo más ganas de abrazarte bien fuerte. Gracias por ser tan compañera, por tu paciencia y por hacerme tan feliz. Te amo con locura, hoy y siempre ❤️⚡"*
 
+### 🎼 Día 8: Aniversario 2 Años y 11 Meses ("Sinfonía en Azul Noche")
+- **Experiencia:** Ruptura total con las tarjetas y cajas: composición artística libre a pantalla completa inspirada en *La Noche Estrellada* y una partitura musical viva, en azul noche estrellado profundo (`#040814` / `#0b132b` / `#13234a`) con pinceladas doradas y cobalto. Celebra los **2 años y 11 meses (35 meses)** de relación.
+- **Pintura y Música Generativa (`#sinfonia-sky-canvas`):** El cielo nocturno completo es un lienzo HTML5 `<canvas>` animado con estrellas y remolinos de óleo; al deslizar el dedo por el cielo, Nicky pinta trazos luminosos dorados y azulados mientras suenan notas pentatónicas suaves de arpa/piano.
+- **Batuta Musical ("Nuestro Nocturno"):** Botón flotante orgánico (`♫`) que reproduce o pausa un nocturno romántico continuo sintetizado en Web Audio API (acordes cálidos y arpegios en Re Mayor / Si menor).
+- **4 Pinturas Orgánicas Sin Marcos (`pareja1.jpg`, `pareja2.jpg`, `pareja3.jpg`, `2_1_11.jpg`):** Las 4 fotos flotan como orbes fluidos con bordes suaves que se funden en el cielo nocturno a lo largo de un pentagrama dorado en SVG. Tocar cada una desata su acorde musical único, hace florecer la pintura y revela su movimiento poético flotando libremente en caligrafía sobre el cielo. Al descubrir los 4 movimientos, estalla una lluvia de estrellas y notas musicales.
+- **Carta Secreta del Día 8:** Accesible desde la nota dorada flotante (`🎼`) sin caja inferior:
+  > *"Feliz 2 años y 11 meses, amor de mi vida. Hoy quise salir de todo lo estructurado y regalarte algo que se sienta como vos: arte, música y ese azul noche estrellado que tanto amás. Treinta y cinco meses juntos y cada día me seguís pareciendo la obra más hermosa del universo. Gracias por ser mi musa, mi melodía favorita y mi compañera en todas. Vamos por el mes 36 y por toda la vida entera pintando cielos juntos. Te amo con toda mi alma ❤️🎼🌌"*
+
 ---
 
 ## ⏳ Arquitectura del Sistema de "Rewind" (Rebobinado)

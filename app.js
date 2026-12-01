@@ -384,6 +384,7 @@
     const isLatest = currentIndex === historial.length - 1;
 
     // 1. Alternar vistas en el DOM
+    const galleryWall = document.querySelector('.gallery-wall');
     const sceneMuseo = document.getElementById('scene-museo');
     const sceneScratch = document.getElementById('scene-scratch');
     const sceneFrasco = document.getElementById('scene-frasco');
@@ -391,6 +392,11 @@
     const sceneAniversario = document.getElementById('scene-aniversario');
     const sceneDistancia = document.getElementById('scene-distancia');
     const sceneReactivacion = document.getElementById('scene-reactivacion');
+    const sceneSinfonia = document.getElementById('scene-sinfonia');
+
+    if (galleryWall) {
+      galleryWall.classList.toggle('theme-sinfonia', day.experiencia === 'sinfonia-nocturna');
+    }
 
     if (sceneMuseo) sceneMuseo.classList.add('hidden');
     if (sceneScratch) sceneScratch.classList.add('hidden');
@@ -399,8 +405,18 @@
     if (sceneAniversario) sceneAniversario.classList.add('hidden');
     if (sceneDistancia) sceneDistancia.classList.add('hidden');
     if (sceneReactivacion) sceneReactivacion.classList.add('hidden');
+    if (sceneSinfonia) sceneSinfonia.classList.add('hidden');
 
-    if (day.experiencia === 'reactivacion-amor') {
+    if (day.experiencia !== 'sinfonia-nocturna') {
+      stopSinfoniaExperience();
+    }
+
+    if (day.experiencia === 'sinfonia-nocturna') {
+      if (sceneSinfonia) {
+        sceneSinfonia.classList.remove('hidden');
+        initSinfoniaNocturna(day);
+      }
+    } else if (day.experiencia === 'reactivacion-amor') {
       if (sceneReactivacion) {
         sceneReactivacion.classList.remove('hidden');
         initReactivacionAmor(day);
@@ -453,7 +469,9 @@
     // 3. Ambient Glow adaptado al color del día
     const ambientGlow = document.getElementById('ambient-glow');
     if (ambientGlow) {
-      if (day.temaColor === 'reactivacion-blue') {
+      if (day.temaColor === 'sinfonia-noche') {
+        ambientGlow.style.background = 'radial-gradient(circle, rgba(250, 204, 21, 0.16) 0%, rgba(56, 189, 248, 0.18) 40%, rgba(4, 8, 20, 0.85) 80%, transparent 95%)';
+      } else if (day.temaColor === 'reactivacion-blue') {
         ambientGlow.style.background = 'radial-gradient(circle, rgba(234, 179, 8, 0.22) 0%, rgba(56, 189, 248, 0.25) 35%, rgba(12, 22, 48, 0.8) 75%, transparent 90%)';
       } else if (day.temaColor === 'midnight-stars') {
         ambientGlow.style.background = 'radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, rgba(30, 58, 138, 0.3) 40%, rgba(7, 11, 25, 0.75) 75%, transparent 90%)';
@@ -1789,6 +1807,385 @@
     }
   }
 
+  // ----------------------------------------------------------------------------
+  // DÍA 8: SINFONÍA EN AZUL NOCHE (Arte, Pintura & Música Generativa — 35 Meses)
+  // ----------------------------------------------------------------------------
+  let sinfoniaInitialized = false;
+  let sinfoniaCanvasFrame = null;
+  let sinfoniaMusicPlaying = false;
+  let sinfoniaMusicTimer = null;
+  let sinfoniaStepIndex = 0;
+  let sinfoniaActiveMovement = 0;
+  const sinfoniaDiscoveredSet = new Set([0]);
+  let sinfoniaCelebratedAll = false;
+  let lastPaintNoteTime = 0;
+
+  // Escala pentatónica dulce en Re Mayor (D, E, F#, A, B, D5, F#5, A5)
+  const SINFONIA_PAINT_NOTES = [293.66, 329.63, 369.99, 440.00, 493.88, 587.33, 739.99, 880.00];
+
+  // Progresión nocturna suave para la melodía continua (D -> Bm7 -> Gmaj9 -> A6)
+  const NOCTURNE_ARPEGGIO = [
+    293.66, 440.00, 587.33, 739.99, 587.33, 440.00, // Dmaj7
+    246.94, 369.99, 493.88, 587.33, 493.88, 369.99, // Bm7
+    196.00, 293.66, 440.00, 493.88, 440.00, 293.66, // Gmaj9
+    220.00, 329.63, 440.00, 554.37, 440.00, 329.63  // A6
+  ];
+
+  function playSinfoniaNote(freq, duration = 1.4, volume = 0.045, type = 'sine') {
+    if (!audioEnabled) return;
+    initAudio();
+    if (!audioCtx) return;
+
+    try {
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const oscOver = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+
+      oscOver.type = 'triangle';
+      oscOver.frequency.setValueAtTime(freq * 2, now);
+
+      const overGain = audioCtx.createGain();
+      overGain.gain.setValueAtTime(0.08, now);
+
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(volume, now + 0.035);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      oscOver.connect(overGain);
+      overGain.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      oscOver.start(now);
+      osc.stop(now + duration + 0.05);
+      oscOver.stop(now + duration + 0.05);
+    } catch (e) {}
+  }
+
+  function playMovementArpeggio(freqs) {
+    if (!audioEnabled || !Array.isArray(freqs)) return;
+    freqs.forEach((f, idx) => {
+      setTimeout(() => {
+        playSinfoniaNote(f, 1.8, 0.055, 'sine');
+      }, idx * 110);
+    });
+  }
+
+  function startNocturneLoop() {
+    if (sinfoniaMusicPlaying) return;
+    if (!audioEnabled) return;
+    initAudio();
+    sinfoniaMusicPlaying = true;
+    sinfoniaStepIndex = 0;
+
+    const btn = document.getElementById('btn-sinfonia-music');
+    const label = document.getElementById('baton-label');
+    const icon = document.getElementById('baton-icon');
+    if (btn) {
+      btn.classList.add('playing');
+      btn.setAttribute('aria-pressed', 'true');
+    }
+    if (label) label.textContent = 'Pausar nuestro nocturno';
+    if (icon) icon.textContent = '❚❚';
+
+    const playStep = () => {
+      if (!sinfoniaMusicPlaying || !audioEnabled) return;
+      const freq = NOCTURNE_ARPEGGIO[sinfoniaStepIndex % NOCTURNE_ARPEGGIO.length];
+      playSinfoniaNote(freq, 1.9, 0.038, 'sine');
+
+      // Bajo cálido al inicio de cada compás (cada 6 notas)
+      if (sinfoniaStepIndex % 6 === 0) {
+        playSinfoniaNote(freq * 0.5, 2.8, 0.03, 'triangle');
+      }
+      sinfoniaStepIndex++;
+    };
+
+    playStep();
+    sinfoniaMusicTimer = setInterval(playStep, 430);
+  }
+
+  function stopNocturneLoop() {
+    sinfoniaMusicPlaying = false;
+    if (sinfoniaMusicTimer) {
+      clearInterval(sinfoniaMusicTimer);
+      sinfoniaMusicTimer = null;
+    }
+    const btn = document.getElementById('btn-sinfonia-music');
+    const label = document.getElementById('baton-label');
+    const icon = document.getElementById('baton-icon');
+    if (btn) {
+      btn.classList.remove('playing');
+      btn.setAttribute('aria-pressed', 'false');
+    }
+    if (label) label.textContent = 'Escuchar nuestro nocturno';
+    if (icon) icon.textContent = '♫';
+  }
+
+  function stopSinfoniaExperience() {
+    stopNocturneLoop();
+    if (sinfoniaCanvasFrame) {
+      cancelAnimationFrame(sinfoniaCanvasFrame);
+      sinfoniaCanvasFrame = null;
+    }
+  }
+
+  function initSinfoniaNocturna(day) {
+    const canvas = document.getElementById('sinfonia-sky-canvas');
+    const orbsLayer = document.getElementById('sinfonia-orbs-layer');
+    const btnMusic = document.getElementById('btn-sinfonia-music');
+
+    const movimientos = day.movimientos || [];
+
+    function selectMovement(index, withAudio = true) {
+      const mov = movimientos[index];
+      if (!mov) return;
+
+      sinfoniaActiveMovement = index;
+      sinfoniaDiscoveredSet.add(index);
+
+      // Actualizar orbes
+      if (orbsLayer) {
+        const orbBtns = orbsLayer.querySelectorAll('.sinfonia-paint-orb');
+        orbBtns.forEach((btn, i) => {
+          btn.classList.toggle('active', i === index);
+          if (sinfoniaDiscoveredSet.has(i)) {
+            btn.classList.add('discovered');
+          }
+        });
+      }
+
+      if (withAudio) {
+        playMovementArpeggio(mov.acorde);
+        if (navigator.vibrate) {
+          try { navigator.vibrate(25); } catch (e) {}
+        }
+      }
+
+      // Celebración cuando descubre las 4 pinturas
+      if (sinfoniaDiscoveredSet.size === movimientos.length && !sinfoniaCelebratedAll) {
+        sinfoniaCelebratedAll = true;
+        setTimeout(() => {
+          playCelebrationChord();
+          launchConfettiBurst(['✨', '🎼', '🌟', '💙', '💛', '♫', '❤️']);
+        }, 450);
+      }
+    }
+
+    // Renderizar las 4 fotos como orbes orgánicos sin marcos cuadrados
+    if (orbsLayer && !orbsLayer.dataset.hydrated) {
+      orbsLayer.dataset.hydrated = 'true';
+      orbsLayer.innerHTML = '';
+
+      movimientos.forEach((mov, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `sinfonia-paint-orb ${idx === 0 ? 'active discovered' : ''}`;
+        btn.setAttribute('aria-label', mov.titulo);
+        btn.innerHTML = `
+          <div class="paint-orb-fluid">
+            <img src="${mov.foto}" alt="${mov.titulo}" class="paint-orb-img" loading="eager" />
+            <div class="paint-orb-vignette"></div>
+          </div>
+          <div class="paint-orb-halo" aria-hidden="true"></div>
+        `;
+
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectMovement(idx, true);
+        });
+
+        orbsLayer.appendChild(btn);
+      });
+    }
+
+    // Inicializar primer movimiento sin sonido automático hasta que toque
+    selectMovement(sinfoniaActiveMovement, false);
+
+    // Configurar lienzo vivo de Noche Estrellada + Pinceladas Interactivas
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      const stars = [];
+      const brushStrokes = [];
+      let isPainting = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      function resizeSky() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        if (stars.length === 0) {
+          for (let i = 0; i < 85; i++) {
+            stars.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              r: Math.random() * 1.8 + 0.5,
+              phase: Math.random() * Math.PI * 2,
+              speed: 0.015 + Math.random() * 0.025,
+              gold: Math.random() > 0.45
+            });
+          }
+        }
+      }
+
+      resizeSky();
+
+      function addBrushStroke(x, y, dx, dy) {
+        const angle = Math.atan2(dy, dx) || Math.random() * Math.PI * 2;
+        const colors = [
+          'rgba(253, 224, 71, 0.72)',
+          'rgba(125, 211, 252, 0.68)',
+          'rgba(250, 204, 21, 0.58)',
+          'rgba(56, 189, 248, 0.62)'
+        ];
+        brushStrokes.push({
+          x,
+          y,
+          angle,
+          len: 16 + Math.random() * 22,
+          thickness: 2 + Math.random() * 3.5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 1.0
+        });
+        if (brushStrokes.length > 160) {
+          brushStrokes.shift();
+        }
+      }
+
+      if (!sinfoniaInitialized) {
+        sinfoniaInitialized = true;
+
+        window.addEventListener('resize', resizeSky);
+
+        const handleSkyPointerDown = (e) => {
+          isPainting = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          addBrushStroke(lastX, lastY, 4, -2);
+        };
+
+        const handleSkyPointerMove = (e) => {
+          if (!isPainting && e.pointerType === 'mouse') return;
+          const x = e.clientX;
+          const y = e.clientY;
+          const dx = x - lastX;
+          const dy = y - lastY;
+          if (Math.hypot(dx, dy) > 6) {
+            addBrushStroke(x, y, dx, dy);
+            lastX = x;
+            lastY = y;
+
+            const now = Date.now();
+            if (now - lastPaintNoteTime > 175) {
+              lastPaintNoteTime = now;
+              const noteIdx = Math.floor((x / Math.max(width, 1)) * SINFONIA_PAINT_NOTES.length);
+              const safeIdx = Math.max(0, Math.min(SINFONIA_PAINT_NOTES.length - 1, noteIdx));
+              playSinfoniaNote(SINFONIA_PAINT_NOTES[safeIdx], 1.1, 0.032, 'sine');
+            }
+          }
+        };
+
+        const handleSkyPointerUp = () => {
+          isPainting = false;
+        };
+
+        canvas.addEventListener('pointerdown', handleSkyPointerDown);
+        canvas.addEventListener('pointermove', handleSkyPointerMove);
+        window.addEventListener('pointerup', handleSkyPointerUp);
+        window.addEventListener('pointercancel', handleSkyPointerUp);
+
+        if (btnMusic) {
+          btnMusic.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (sinfoniaMusicPlaying) {
+              stopNocturneLoop();
+            } else {
+              startNocturneLoop();
+            }
+          });
+        }
+      }
+
+      function renderSkyLoop() {
+        ctx.clearRect(0, 0, width, height);
+
+        // 1. Remolinos suaves estilo óleo Noche Estrellada
+        const t = Date.now() * 0.0004;
+        for (let s = 0; s < 3; s++) {
+          const cx = width * (0.25 + s * 0.25) + Math.sin(t + s) * 28;
+          const cy = height * (0.22 + (s % 2) * 0.35) + Math.cos(t * 0.8 + s) * 22;
+          const grad = ctx.createRadialGradient(cx, cy, 8, cx, cy, 150);
+          grad.addColorStop(0, s === 1 ? 'rgba(30, 64, 175, 0.16)' : 'rgba(56, 189, 248, 0.09)');
+          grad.addColorStop(1, 'transparent');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 150, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 2. Estrellas titilantes con halo pictórico
+        for (let i = 0; i < stars.length; i++) {
+          const st = stars[i];
+          st.phase += st.speed;
+          const alpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(st.phase));
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = st.gold ? '#fef08a' : '#bae6fd';
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (st.r > 1.6) {
+            ctx.strokeStyle = st.gold ? 'rgba(250, 204, 21, 0.28)' : 'rgba(125, 211, 252, 0.24)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(st.x, st.y, st.r * 3.2, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // 3. Pinceladas pintadas por Nicky
+        for (let i = brushStrokes.length - 1; i >= 0; i--) {
+          const b = brushStrokes[i];
+          b.life -= 0.008;
+          if (b.life <= 0) {
+            brushStrokes.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.translate(b.x, b.y);
+          ctx.rotate(b.angle);
+          ctx.globalAlpha = b.life;
+          ctx.strokeStyle = b.color;
+          ctx.lineWidth = b.thickness;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(-b.len * 0.5, 0);
+          ctx.quadraticCurveTo(0, -3.5, b.len * 0.5, 0);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        sinfoniaCanvasFrame = requestAnimationFrame(renderSkyLoop);
+      }
+
+      if (sinfoniaCanvasFrame) cancelAnimationFrame(sinfoniaCanvasFrame);
+      renderSkyLoop();
+    }
+  }
+
   // Partículas táctiles en el lienzo de museo
   const HEART_SYMBOLS = ['❤️', '✨', '💖', '💕', '🌸', '💫'];
 
@@ -1975,6 +2372,7 @@
     const sealBtn5 = document.getElementById('seal-btn-aniversario');
     const sealBtn6 = document.getElementById('seal-btn-distancia');
     const sealBtn7 = document.getElementById('seal-btn-reactivacion');
+    const sealBtn8 = document.getElementById('seal-btn-sinfonia');
     const closeLetterBtn = document.getElementById('close-letter-btn');
     const secretModal = document.getElementById('secret-modal');
 
@@ -1985,6 +2383,7 @@
     if (sealBtn5) sealBtn5.addEventListener('click', (e) => { e.stopPropagation(); showSecretModal(); });
     if (sealBtn6) sealBtn6.addEventListener('click', (e) => { e.stopPropagation(); showSecretModal(); });
     if (sealBtn7) sealBtn7.addEventListener('click', (e) => { e.stopPropagation(); showSecretModal(); });
+    if (sealBtn8) sealBtn8.addEventListener('click', (e) => { e.stopPropagation(); showSecretModal(); });
     if (closeLetterBtn) closeLetterBtn.addEventListener('click', hideSecretModal);
 
     if (secretModal) {
@@ -2031,6 +2430,7 @@
           if (label) label.textContent = 'Sonido';
           soundToggle.style.opacity = '1';
         } else {
+          stopNocturneLoop();
           if (icon) icon.textContent = '🔕';
           if (label) label.textContent = 'Silencio';
           soundToggle.style.opacity = '0.6';

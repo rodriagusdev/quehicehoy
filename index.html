@@ -43,7 +43,7 @@
   <meta http-equiv="Expires" content="0">
 
   <!-- Estilos propios de textura, marco de museo, raspa y animaciones -->
-  <link rel="stylesheet" href="./styles.css?v=7.0">
+  <link rel="stylesheet" href="./styles.css?v=8.0">
 </head>
 
 <body class="bg-[#141215] text-stone-200 antialiased select-none">
@@ -826,6 +826,62 @@
         </footer>
       </section>
 
+      <!-- ====================================================================== -->
+      <!-- 🎼 ESCENA DÍA 8: SINFONÍA EN AZUL NOCHE (2 Años y 11 Meses)            -->
+      <!-- ====================================================================== -->
+      <section id="scene-sinfonia" class="scene-view hidden" aria-label="Sinfonía en Azul Noche - 2 Años y 11 Meses">
+        
+        <!-- Lienzo vivo full-screen estilo Noche Estrellada (pintura táctil + estrellas) -->
+        <canvas id="sinfonia-sky-canvas" class="sinfonia-sky-canvas" aria-hidden="true"></canvas>
+
+        <!-- Composición Libre Sin Cajas ni Marcos -->
+        <div class="sinfonia-open-stage">
+
+          <!-- Encabezado caligráfico flotante en el cielo -->
+          <header class="sinfonia-sky-header">
+            <p class="sinfonia-anniversary-script">2 años y 11 meses</p>
+            <h1 class="sinfonia-main-title">Sinfonía en Azul Noche</h1>
+            <p class="sinfonia-whisper-hint">Deslizá el dedo para pintar estrellas • Tocá cada pintura para escucharla</p>
+          </header>
+
+          <!-- Batuta Musical Flotante (sin caja) -->
+          <div class="sinfonia-music-control">
+            <button id="btn-sinfonia-music" class="sinfonia-baton-btn" type="button" aria-pressed="false">
+              <span class="baton-orb">
+                <span id="baton-icon" class="baton-icon">♫</span>
+              </span>
+              <span id="baton-label" class="baton-label">Escuchar nuestro nocturno</span>
+            </button>
+          </div>
+
+          <!-- Constelación Orgánica de las 4 Pinturas + Pentagrama Dorado -->
+          <div class="sinfonia-constellation" role="group" aria-label="Cuatro movimientos de nuestra historia">
+            
+            <!-- Pentagrama / Trazo dorado sinuoso de fondo -->
+            <svg class="sinfonia-staff-svg" viewBox="0 0 360 440" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <path class="staff-curve staff-curve-1" d="M 35 60 C 160 15, 220 145, 315 125 C 240 205, 85 215, 55 295 C 125 360, 260 325, 310 390" />
+              <path class="staff-curve staff-curve-2" d="M 25 72 C 155 28, 215 158, 325 138 C 250 218, 95 228, 48 308 C 120 374, 268 338, 320 402" />
+              <path class="staff-curve staff-curve-3" d="M 45 48 C 170 5, 230 135, 305 115 C 230 195, 75 205, 65 285 C 135 350, 250 315, 300 378" />
+            </svg>
+
+            <!-- 4 Orbes Orgánicos de Pintura al Óleo (Se hidratan desde app.js) -->
+            <div id="sinfonia-orbs-layer" class="sinfonia-orbs-layer">
+              <!-- Generado dinámicamente con las 4 fotos -->
+            </div>
+
+          </div>
+
+          <!-- Sello Estelar Flotante para la Carta Secreta (sin caja) -->
+          <div class="sinfonia-open-seal-wrap">
+            <button id="seal-btn-sinfonia" class="sinfonia-star-seal" type="button" aria-label="Abrir carta de 2 años y 11 meses">
+              <span class="star-seal-glyph">🎼</span>
+            </button>
+            <span class="star-seal-whisper">Tocá la nota dorada para leer mi carta de los 35 meses</span>
+          </div>
+
+        </div>
+      </section>
+
     </div>
 
     <!-- ======================================================================== -->
@@ -892,8 +948,8 @@
   </aside>
 
   <!-- Configuración de Obras y Lógica de la Galería (con cache-busting) -->
-  <script src="./content.js?v=7.0"></script>
-  <script src="./app.js?v=7.0"></script>
+  <script src="./content.js?v=8.0"></script>
+  <script src="./app.js?v=8.0"></script>
 </body>
 
 </html>
